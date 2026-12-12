@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L.E.G.I.O.N. — Senior Design Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0e14;
+      --card-bg: #141822;
+      --card-border: #232938;
+      --accent: #8b5cf6;
+      --accent-glow: #a855f7;
+      --accent-hover: #7c3aed;
+      --text-main: #f3f4f6;
+      --text-muted: #94a3b8;
+      --tag-bg: #1e2536;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* Top Metadata Bar */
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 14px;
+      margin-bottom: 36px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Hero Horizontal Row: UCF LOGO | TITLE & BADGE | DRACO LOGO */
+    .hero-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .header-logo {
+      height: 90px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .ucf-logo {
+      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.2));
+    }
+
+    .draco-logo {
+      filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.3));
+    }
+
+    .hero-center-text {
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: var(--tag-bg);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-center-text h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #ffffff 40%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle-box {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Side-by-Side: Project Logo | Canvas Animation */
+    .showcase-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px 36px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 32px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 768px) {
+      .hero-banner {
+        flex-direction: column;
+      }
+      .showcase-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+
+    .logo-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--card-border);
+      padding-right: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .logo-side {
+        border-right: none;
+        border-bottom: 1px solid var(--card-border);
+        padding-right: 0;
+        padding-bottom: 24px;
+      }
+    }
+
+    .legion-emblem {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.5));
+    }
+
+    .emblem-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .animation-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .animation-side canvas {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .canvas-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    /* Standard Card & Section Headers */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+
+    h2.section-heading {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2.section-heading::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    p.lead {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* Member Card Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .member-card {
+      background: var(--tag-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 18px;
+      border-top: 3px solid var(--accent);
+    }
+
+    .member-name {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .member-discipline {
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .member-role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Stakeholders Grid */
+    .stakeholders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Deliverables: Documents & Media */
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .item-box {
+      background: var(--tag-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+
+    .item-box:hover {
+      border-color: var(--accent);
+    }
+
+    .item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .item-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      margin-bottom: 14px;
+      color: var(--text-muted);
+    }
+
+    .status-available {
+      color: #34d399;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: background 0.2s;
+      width: fit-content;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-disabled {
+      background-color: #2b3245;
+      color: #64748b;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Embedded Video Frame */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #000;
+      border: 1px solid var(--card-border);
+      margin-top: 10px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .placeholder-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border: 1px dashed var(--card-border);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 30px 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Metadata Header -->
+    <header class="top-meta">
+      <div>UCF Department of ECE &bull; Senior Design</div>
+      <div>Group 14 Repository</div>
+    </header>
+
+    <!-- Horizontal Hero Line: UCF LOGO | L.E.G.I.O.N. | DRACO LOGO -->
+    <section class="hero-banner">
+      <img src="UCF_Logo.png" alt="University of Central Florida Seal" class="header-logo ucf-logo" />
+      <div class="hero-center-text">
+        <span class="hero-badge">Decentralized Mesh &bull; Sub-1 GHz / 2.4 GHz</span>
+        <h1>L.E.G.I.O.N.</h1>
+      </div>
+      <img src="dracolablogo.png" alt="DRACO Lab Sponsor Logo" class="header-logo draco-logo" />
+    </section>
+
+    <!-- Subtitle -->
+    <div class="hero-subtitle-box">
+      <div class="hero-subtitle">Linked Expandable Grid of Informative Orchestrated Nodes</div>
+    </div>
+
+    <!-- Side-by-Side: Project Logo | Synchronized Firefly Animation -->
+    <section class="showcase-card">
+      <div class="logo-side">
+        <img src="LEGION.png" alt="L.E.G.I.O.N. Geometric Emblem" class="legion-emblem" />
+        <div class="emblem-caption">Project L.E.G.I.O.N. Insignia</div>
+      </div>
+      <div class="animation-side">
+        <canvas id="meshCanvas" width="320" height="320"></canvas>
+        <div class="canvas-caption">
+          <span class="status-dot"></span>
+          <span>Decentralized CHIRP Communication</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Description -->
+    <section class="card">
+      <h2 class="section-heading">Project Description</h2>
+      <p class="lead">
+        L.E.G.I.O.N. is a decentralized, low-power IoT sensing network engineered to coordinate and communicate peer-to-peer without relying on a centralized controller, router, or gateway. Built upon the CHIRP communication algorithm developed in the DRACO Lab, the system utilizes custom embedded nodes (LEGIONNAIREs) powered by Texas Instruments dual-band wireless microcontrollers to achieve independent neighbor discovery, autonomous logical synchronization, and resilient distributed environmental data acquisition across extended physical ranges.
+      </p>
+    </section>
+
+    <!-- Group Members & Subsystem Roles -->
+    <section class="card">
+      <h2 class="section-heading">Group Members</h2>
+      <div class="team-grid">
+        <div class="member-card">
+          <div class="member-name">Christian Pumarada</div>
+          <div class="member-discipline">Computer Engineering</div>
+          <div class="member-role"><strong>Embedded Manager:</strong> MCU Architecture, Embedded Firmware, CHIRP Software Integration &amp; Data Processing.</div>
+        </div>
+        <div class="member-card">
+          <div class="member-name">Tiago Lima</div>
+          <div class="member-discipline">Electrical Engineering</div>
+          <div class="member-role"><strong>RF Subsystem Manager:</strong> RF Antenna Design, Sub-1 GHz/2.4 GHz Transmission, Hardware/RF Driver Interfaces.</div>
+        </div>
+        <div class="member-card">
+          <div class="member-name">Kirulos Yousef</div>
+          <div class="member-discipline">Electrical Engineering</div>
+          <div class="member-role"><strong>Power Subsystem Manager:</strong> Power Management Unit, Battery Charging Circuits, Voltage Regulators.</div>
+        </div>
+        <div class="member-card">
+          <div class="member-name">AJ Abusharkh</div>
+          <div class="member-discipline">Electrical Engineering</div>
+          <div class="member-role"><strong>Interface &amp; Sensor Manager:</strong> Sensor Integration, I2C/SPI Peripheral Interfacing, Technical Documentation.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stakeholders, Advisory, & Review Committee -->
+    <section class="card">
+      <h2 class="section-heading">Project Stakeholders &amp; Committee</h2>
+      <div class="stakeholders-grid">
+        <div>
+          <h3 style="font-size: 1rem; color: var(--accent); margin-bottom: 12px; text-transform: uppercase; font-family: 'JetBrains Mono', monospace;">Sponsorship &amp; Advisory</h3>
+          <ul class="info-list">
+            <li>
+              <span class="info-label">Sponsor</span>
+              <span class="info-value">DRACO Lab</span>
+            </li>
+            <li>
+              <span class="info-label">Sponsor Contact</span>
+              <span class="info-value">Dr. Mike Borowczak</span>
+            </li>
+            <li>
+              <span class="info-label">Email</span>
+              <span class="info-value">mike.borowczak@ucf.edu</span>
+            </li>
+            <li>
+              <span class="info-label">Project Advisor</span>
+              <span class="info-value">Dr. Chung Yong Chan</span>
+            </li>
+            <li>
+              <span class="info-label">Industry Liaison</span>
+              <span class="info-value">Tristan Bottone (Texas Instruments)</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-size: 1rem; color: var(--accent); margin-bottom: 12px; text-transform: uppercase; font-family: 'JetBrains Mono', monospace;">Review Committee</h3>
+          <ul class="info-list">
+            <li>
+              <span class="info-label">ECE Associate Professor</span>
+              <span class="info-value">Dr. Mike Borowczak</span>
+            </li>
+            <li>
+              <span class="info-label">ECE Professor of Practice</span>
+              <span class="info-value">Dr. Christopher Iannello</span>
+            </li>
+            <li>
+              <span class="info-label">ECE Associate Professor</span>
+              <span class="info-value">Dr. Wei Sun</span>
+            </li>
+            <li>
+              <span class="info-label">ECE Associate Professor</span>
+              <span class="info-value">Dr. Hadi Kamali</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Senior Design 1 Deliverables -->
+    <section class="card">
+      <h2 class="section-heading">Senior Design 1 Deliverables</h2>
+      <div class="deliverables-grid">
+        <!-- D&C Document Link -->
+        <div class="item-box">
+          <div>
+            <div class="item-title">Divide &amp; Conquer Report (Revised)</div>
+            <div class="item-status status-available">&bull; DC Available</div>
+          </div>
+          <a href="Divide_AND_Conquer.pdf" class="btn" target="_blank">Download PDF</a>
+        </div>
+
+        <!-- Midterm Milestone Report -->
+        <div class="item-box">
+          <div>
+            <div class="item-title">Midterm Milestone Report</div>
+            <div class="item-status status-available">&bull; Midterm Available</div>
+          </div>
+          <a href="MIDTERM.pdf" class="btn" target="_blank">Download PDF</a>
+        </div>
+
+        <!-- SD1 Final Report -->
+        <div class="item-box">
+          <div>
+            <div class="item-title">SD1 Final Report</div>
+            <div class="item-status status-available">&bull; End of Semester Report Available</div>
+          </div>
+          <a href="SD1_FINAL.pdf" class="btn" target="_blank">Download PDF</a>
+        </div>
+      </div>
+
+      <!-- Mini Demo Video -->
+      <div style="margin-top: 24px;">
+        <div class="item-title">Mini Demo Video (SD1)</div>
+        <div class="item-status">&bull; Embedded YouTube Demonstration</div>
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/s1zm92wFOwg"
+            title="LEGION Demo Senior Design 1"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Senior Design 2 Deliverables -->
+    <section class="card">
+      <h2 class="section-heading">Senior Design 2 Deliverables</h2>
+      <div class="deliverables-grid">
+        <div class="item-box">
+          <div>
+            <div class="item-title">CDR Presentation Slides</div>
+            <div class="item-status">&bull; Presentation File (PPT/PDF)</div>
+          </div>
+          <a href="#" class="btn btn-disabled">SD2 Inactive</a>
+        </div>
+
+        <div class="item-box">
+          <div>
+            <div class="item-title">8-Page Conference Paper</div>
+            <div class="item-status">&bull; IEEE Format Paper</div>
+          </div>
+          <a href="#" class="btn btn-disabled">SD2 Inactive</a>
+        </div>
+
+        <div class="item-box">
+          <div>
+            <div class="item-title">SD2 Final Report</div>
+            <div class="item-status">&bull; Complete Project Documentation</div>
+          </div>
+          <a href="#" class="btn btn-disabled">SD2 Inactive</a>
+        </div>
+
+        <div class="item-box">
+          <div>
+            <div class="item-title">Final Presentation Slides</div>
+            <div class="item-status">&bull; Senior Design Showcase Slides</div>
+          </div>
+          <a href="#" class="btn btn-disabled">SD2 Inactive</a>
+        </div>
+      </div>
+
+      <!-- Video Grid for SD2 -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 24px;">
+        <div>
+          <div class="item-title" style="font-size:0.85rem;">CDR Presentation Video</div>
+          <div class="video-wrapper">
+            <div class="placeholder-video"><span>YouTube Video Link</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="item-title" style="font-size:0.85rem;">Midterm Demonstration Video</div>
+          <div class="video-wrapper">
+            <div class="placeholder-video"><span>YouTube Video Link</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="item-title" style="font-size:0.85rem;">Final Presentation Video</div>
+          <div class="video-wrapper">
+            <div class="placeholder-video"><span>YouTube Video Link</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="item-title" style="font-size:0.85rem;">Final Demonstration Video</div>
+          <div class="video-wrapper">
+            <div class="placeholder-video"><span>YouTube Video Link</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div>&copy; Group 14 &bull; University of Central Florida</div>
+      <div>DRACO Lab Sponsored Project</div>
+    </footer>
+  </div>
+
+  <!-- Synchronized Mesh Animation Script -->
+  <script>
+    const canvas = document.getElementById('meshCanvas');
+    const ctx = canvas.getContext('2d');
+    const width = canvas.width;
+    const height = canvas.height;
+    const centerX = width / 2;
+    const centerY = height / 2;
+    const radius = 95;
+
+    // Define coordinates: 5 outer vertices in a star/pentagon layout + 1 center node
+    const nodes = [];
+    for (let i = 0; i < 5; i++) {
+      const angle = (i * 2 * Math.PI / 5) - (Math.PI / 2);
+      nodes.push({
+        x: centerX + radius * Math.cos(angle),
+        y: centerY + radius * Math.sin(angle)
+      });
+    }
+    nodes.push({ x: centerX, y: centerY });
+
+    // Connect outer ring, inner star chords, and spokes to center
+    const connections = [];
+    for (let i = 0; i < 5; i++) {
+      connections.push([i, (i + 1) % 5]); // Perimeter ring
+      connections.push([i, (i + 2) % 5]); // Star inner chords
+      connections.push([5, i]);           // Spokes to center node
+    }
+
+    const PERIOD = 10000;      // 10-second repeating cycle
+    const PULSE_TIME = 2500;   // Active synchronous CHIRP duration
+    const FADE_TIME = 2000;    // Fade duration
+    let startTime = performance.now();
+
+    function render(currentTime) {
+      const elapsed = (currentTime - startTime) % PERIOD;
+      ctx.clearRect(0, 0, width, height);
+
+      let pulseIntensity = 0;
+      let waveRadius = 0;
+
+      if (elapsed < PULSE_TIME) {
+        pulseIntensity = Math.sin((elapsed / PULSE_TIME) * Math.PI);
+        waveRadius = (elapsed / PULSE_TIME) * 34;
+      } else if (elapsed < PULSE_TIME + FADE_TIME) {
+        const fadeElapsed = elapsed - PULSE_TIME;
+        pulseIntensity = (1 - (fadeElapsed / FADE_TIME)) * 0.15;
+      } else {
+        pulseIntensity = 0.05;
+      }
+
+      // Draw mesh interconnect lines
+      connections.forEach(([fromIdx, toIdx]) => {
+        const from = nodes[fromIdx];
+        const to = nodes[toIdx];
+
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        
+        const lineAlpha = 0.15 + (pulseIntensity * 0.75);
+        ctx.strokeStyle = `rgba(168, 85, 247, ${lineAlpha})`;
+        ctx.lineWidth = 1 + (pulseIntensity * 1.5);
+        ctx.stroke();
+      });
+
+      // Render nodes
+      nodes.forEach(node => {
+        if (elapsed < PULSE_TIME && waveRadius > 0) {
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, 6 + waveRadius, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(192, 132, 252, ${pulseIntensity * 0.5})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, 8 + (pulseIntensity * 6), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(139, 92, 246, ${0.15 + pulseIntensity * 0.6})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = pulseIntensity > 0.4 ? '#ffffff' : '#c4b5fd';
+        ctx.shadowColor = '#a855f7';
+        ctx.shadowBlur = pulseIntensity * 14;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
