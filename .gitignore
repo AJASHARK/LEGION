@@ -1,0 +1,61 @@
+# Code Composer Studio / TI build output
+Debug/
+Release/
+*.out
+*.o
+*.obj
+*.map
+*.lst
+*.bin
+*.hex
+*.d
+.launches/
+.metadata/
+.ccsproject.bak
+*.ccxml.bak
+
+# SysConfig generated output
+**/syscfg/
+ti_drivers_config.*
+ti_radio_config.*
+ti_devices_config.*
+ti_freertos_config.*
+ti_freertos_portmacro.*
+ti_utils_build_linker.*
+
+# Secrets (never commit)
+secrets.h
+*.env
+!secrets.h.example
+
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.bak
+*.lck
+_autosave-*
+~*.lck
+*-rescue.*
+
+# Python (GUI / scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Logs / captures
+*.log
+*.vcd
+*.csv.tmp
