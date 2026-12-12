@@ -7,6 +7,10 @@ UCF Senior Design, Group 14. Sponsor: DRACO Lab (Dr. Mike Borowczak).
 
 ---
 
+> **New to the repository or GitHub?** Start with **CONTRIBUTING.md** for setup instructions, development workflow, and contribution guidelines.
+
+---
+
 ## Table of Contents
 1. [Project Overview](#project-overview)
 2. [System Architecture](#system-architecture)

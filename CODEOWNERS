@@ -1,12 +1,12 @@
 # Last matching pattern wins. Christian is on every rule as executive owner.
 # Replace placeholders with real GitHub handles.
-*                               @CHRISTIAN_GH
-/CODEOWNERS                     @CHRISTIAN_GH
-/.github/                       @CHRISTIAN_GH
-/firmware/legionnaire/rf/       @CHRISTIAN_GH @TIAGO_GH
-/firmware/legionnaire/chirp/    @CHRISTIAN_GH @TIAGO_GH
-/firmware/legionnaire/drivers/  @CHRISTIAN_GH @KIRULOS_GH @AJ_GH
-/firmware/prototypes/           @CHRISTIAN_GH @TIAGO_GH @KIRULOS_GH @AJ_GH
-/hardware/                      @CHRISTIAN_GH @KIRULOS_GH @TIAGO_GH
-/tools/                         @CHRISTIAN_GH @KIRULOS_GH
-/docs/                          @CHRISTIAN_GH @KIRULOS_GH
+*                               @Aurelius1824
+/CODEOWNERS                     @Aurelius1824
+/.github/                       @Aurelius1824
+/firmware/legionnaire/rf/       @Aurelius1824 @TIAGO_GH
+/firmware/legionnaire/chirp/    @Aurelius1824 @TIAGO_GH
+/firmware/legionnaire/drivers/  @Aurelius1824 @Kyroy123 @AJASHARK
+/firmware/prototypes/           @Aurelius1824 @TIAGO_GH @Kyroy123 @AJASHARK
+/hardware/                      @Aurelius1824 @Kyroy123 @TIAGO_GH
+/tools/                         @Aurelius1824 @Kyroy123
+/docs/                          @Aurelius1824 @Kyroy123

@@ -1,0 +1,62 @@
+name: Bug report
+description: Something is not working as expected
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Firmware
+        - RF
+        - Hardware
+        - GUI / Tools
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Hardware setup
+      options:
+        - LaunchPad (CC1354P10)
+        - LaunchPad (CC1310)
+        - Custom PCB
+        - Breadboard / bench setup
+        - Not hardware related
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Branch / commit
+      description: Output of `git rev-parse --short HEAD`, plus CCS and SDK versions if relevant.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, scope captures, or screenshots
+      description: Paste UART output or attach images. Do not paste passwords or secrets.

@@ -1,0 +1,55 @@
+name: Task
+description: A piece of planned work (feature, subsystem step, test, or doc)
+title: "[Task] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Firmware
+        - RF
+        - Hardware (schematic / PCB / BOM)
+        - GUI / Tools
+        - Docs
+        - Testing
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What needs to be done?
+      description: One or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: How will we know it is finished? Checklist form works well.
+      placeholder: |
+        - [ ] Builds cleanly in CCS
+        - [ ] Tested on LaunchPad / bench
+        - [ ] Documented in docs/ or the folder README
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context / dependencies
+      description: Related spec, report section, datasheet, or other issues this depends on or blocks.
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Target milestone
+      description: Also set the Milestone field on the right after creating the issue.
+      options:
+        - SD2 - PCB review and fabrication
+        - SD2 - Assembly and power testing
+        - SD2 - Hardware/software integration
+        - SD2 - Multi-node communication
+        - SD2 - Network response testing
+        - SD2 - Performance testing
+        - SD2 - Final documentation and demo
+        - Unsure
