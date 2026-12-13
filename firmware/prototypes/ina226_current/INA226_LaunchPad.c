@@ -1,13 +1,13 @@
 /* INA226 | LP-EM-CC1354P10-1
  * Header pins: 1 = 3.3 V, 20 = GND, 9 = SCL, 10 = SDA. Use 3.3 V pull-ups.
- * Import the .projectspec in CCS or load the ELF. XDS110 UART: 115200 8N1.
+ * Import the .projectspec in CCS. XDS110 UART: 115200 8N1.
  * Ground A0/A1. Measure in series: supply + to IN+, IN- to load +.
- * Check the shunt before choosing a prebuilt image. The source defaults to 100 mOhm.
+ * Match the fitted shunt before rebuilding and flashing.
  */
 #define NAME "INA226"
 #define ADDRESS 0x40
 #ifndef SHUNT_MOHM
-#define SHUNT_MOHM 100  // Match the fitted shunt: R100 = 100, R030 = 30, R010 = 10.
+#define SHUNT_MOHM 100  // For a 30 mOhm shunt (R030), change 100 to 30.
 #endif
 #if SHUNT_MOHM < 1 || SHUNT_MOHM > 10000
 #error "Enter the shunt in whole milliohms (1 to 10000)."
@@ -28,6 +28,8 @@ static I2C_Handle bus;
 static UART2_Handle port;
 static int_fast16_t status;
 volatile int32_t current_uA;
+volatile bool diagnostics = false;  // Set true in CCS Expressions to compare with a meter.
+volatile int32_t meter_uA = 0;      // Signed meter reading in uA. Example: 100 mA = 100000.
 volatile unsigned samples;
 volatile bool valid;
 const char *volatile last_error;
@@ -114,6 +116,15 @@ static const char *measure(void)
 static void format_reading(char *line, size_t size)
 {
     long ua = current_uA;
+    if (diagnostics) {
+        long ref = meter_uA;
+        int64_t diff = (int64_t)ua - ref;
+        snprintf(line, size,
+                 "INA226  R=%u mOhm  measured=%ld uA  meter=%ld uA  diff=%s%lu uA\r\n",
+                 (unsigned)SHUNT_MOHM, ua, ref, diff < 0 ? "-" : "+",
+                 (unsigned long)(diff < 0 ? -diff : diff));
+        return;
+    }
     unsigned long mag = ua < 0 ? -ua : ua;
     snprintf(line, size, "INA226  %s%lu.%03lu mA  (R = %u mOhm)\r\n",
              ua < 0 ? "-" : "", mag / 1000, mag % 1000, (unsigned)SHUNT_MOHM);
@@ -155,11 +166,14 @@ static void sensorTask(void *arg)
     i2c.bitRate = I2C_100kHz;
     i2c.transferMode = I2C_MODE_BLOCKING;
     vTaskDelay(ticks(20));
+    TickType_t lastWake = xTaskGetTickCount();
     for (;;) {
         if (!port) port = UART2_open(CONFIG_UART2_0, &uart);
         if (!bus) bus = I2C_open(CONFIG_I2C_0, &i2c);
         sample();
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        // Keep a one-second period. Skip missed cycles after a long pause.
+        if (xTaskDelayUntil(&lastWake, pdMS_TO_TICKS(1000)) == pdFALSE)
+            lastWake = xTaskGetTickCount();
     }
 }
 
