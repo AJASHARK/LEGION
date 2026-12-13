@@ -1,6 +1,6 @@
 /* HDC2080 | LP-EM-CC1354P10-1
  * Header pins: 1 = 3.3 V, 20 = GND, 9 = SCL, 10 = SDA. Use 3.3 V pull-ups.
- * Import the .projectspec in CCS or load the ELF. XDS110 UART: 115200 8N1.
+ * Import the .projectspec in CCS. XDS110 UART: 115200 8N1.
  * Tie ADDR high for 0x41 or low for 0x40. Connect one module.
  */
 #define NAME "HDC2080"
@@ -33,10 +33,10 @@ static TickType_t ticks(uint32_t ms)
 }
 
 // Reading a register uses a repeated START between the write and read.
-static bool transfer(uint8_t *tx, size_t nw, uint8_t *rx, size_t nr)
+static bool transfer(uint8_t addr, uint8_t *tx, size_t nw, uint8_t *rx, size_t nr)
 {
     I2C_Transaction t = {0};
-    t.targetAddress = address;
+    t.targetAddress = addr;
     t.writeBuf = tx;
     t.writeCount = nw;
     t.readBuf = rx;
@@ -60,13 +60,13 @@ static const char *bus_error(void)
 
 static bool read_reg(uint8_t reg, uint8_t *data, size_t count)
 {
-    return transfer(&reg, 1, data, count);
+    return transfer(address, &reg, 1, data, count);
 }
 
 static bool write_reg(uint8_t reg, uint8_t value)
 {
     uint8_t tx[] = {reg, value};
-    return transfer(tx, sizeof tx, NULL, 0);
+    return transfer(address, tx, sizeof tx, NULL, 0);
 }
 
 static uint16_t word(const uint8_t *p)
@@ -74,18 +74,34 @@ static uint16_t word(const uint8_t *p)
     return p[0] | ((uint16_t)p[1] << 8);  // low byte first
 }
 
+static const char *find_sensor(void)
+{
+    // The INA226 also answers at 0x40. Only remember an address after both IDs match.
+    uint8_t addr = address;
+    const char *error = "no response at address";
+    for (int i = 0; i < 2; ++i) {
+        uint8_t reg = 0xFC, id[4];
+        if (transfer(addr, &reg, 1, id, sizeof id)) {
+            if (word(id) == 0x5449 && word(id + 2) == 0x07D0) {
+                address = addr;
+                return NULL;
+            }
+            error = "unexpected sensor ID";
+        } else if (status == I2C_STATUS_DATA_NACK) {
+            error = bus_error();
+        } else if (status != I2C_STATUS_ADDR_NACK) {
+            return bus_error();
+        }
+        addr = addr == 0x41 ? 0x40 : 0x41;
+    }
+    return error;
+}
+
 static const char *measure(void)
 {
     uint8_t data[4], ready;
-
-    // Only try the other address if the first one is silent.
-    if (!read_reg(0xFC, data, 4)) {
-        if (status != I2C_STATUS_ADDR_NACK) return bus_error();
-        address = address == 0x41 ? 0x40 : 0x41;
-        if (!read_reg(0xFC, data, 4)) return bus_error();
-    }
-    if (word(data) != 0x5449 || word(data + 2) != 0x07D0)
-        return "unexpected sensor ID";
+    const char *error = find_sensor();
+    if (error) return error;
 
     // Heater off. Clear any old ready flag, then start both 14-bit channels.
     if (!write_reg(0x0E, 0x00) || !write_reg(0x07, 0x80) ||
@@ -153,11 +169,14 @@ static void sensorTask(void *arg)
     i2c.bitRate = I2C_100kHz;
     i2c.transferMode = I2C_MODE_BLOCKING;
     vTaskDelay(ticks(20));
+    TickType_t lastWake = xTaskGetTickCount();
     for (;;) {
         if (!port) port = UART2_open(CONFIG_UART2_0, &uart);
         if (!bus) bus = I2C_open(CONFIG_I2C_0, &i2c);
         sample();
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        // Keep a one-second period. Skip missed cycles after a long pause.
+        if (xTaskDelayUntil(&lastWake, pdMS_TO_TICKS(1000)) == pdFALSE)
+            lastWake = xTaskGetTickCount();
     }
 }
 
